@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lonnqvist - Graphic Designer - Ria Money Transfer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff;
+    --orange: #ff6100;
+    --orange-dark: #953709;
+    --blue-dark: #001f61;
+    --text: #1a1a2e;
+    --text-dim: rgba(26,26,46,0.6);
+    --text-muted: rgba(26,26,46,0.3);
+    --border: rgba(26,26,46,0.1);
+    --peach: #FFF7F2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#scroll-spacer { height: 1400vh; }
+
+#webgl {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.cursor {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+}
+
+.cursor.hover {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 97, 0, 0.08);
+}
+
+.cursor-dot {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-text {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: lowercase;
+    color: var(--orange);
+    animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+.loader-bar {
+    width: 120px;
+    height: 2px;
+    background: rgba(255,97,0,0.15);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--orange);
+    animation: loaderFill 1.8s ease-in-out forwards;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes loaderFill { to { width: 100%; } }
+
+.tech-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-color: rgba(255,97,0,0.2);
+    border-style: solid;
+}
+
+.corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+.scan-line {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,97,0,0.06), transparent);
+    animation: scanMove 6s linear infinite;
+}
+
+@keyframes scanMove {
+    0% { top: 20px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: calc(100% - 20px); opacity: 0; }
+}
+
+#sparkle-container {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.data-sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--orange);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.08s;
+}
+
+.data-sparkle.on {
+    opacity: 1;
+    box-shadow: 0 0 6px 3px rgba(255,97,0,0.4), 0 0 20px 10px rgba(255,97,0,0.1);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-logo { display: flex; align-items: center; }
+
+.nav-logo svg {
+    height: 32px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.zone {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone.active { opacity: 1; pointer-events: auto; }
+
+.zone-hero {
+    bottom: 14vh;
+    left: 6vw;
+    max-width: 600px;
+    transform: translateY(40px);
+}
+
+.zone-hero.active { transform: translateY(0); }
+
+.hero-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-label::before {
+    content: '';
+    width: 36px;
+    height: 1.5px;
+    background: var(--orange);
+}
+
+.hero-name {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+}
+
+.hero-name .outline {
+    -webkit-text-stroke: 1.5px var(--orange);
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-role {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+.hero-role strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.zone-side {
+    top: 50%;
+    max-width: 540px;
+    transform: translateY(-50%);
+}
+
+.zone-side.left {
+    left: 6vw;
+    transform: translateY(-50%) translateX(-60px);
+}
+
+.zone-side.left.active { transform: translateY(-50%) translateX(0); }
+
+.zone-side.right {
+    right: 6vw;
+    text-align: right;
+    transform: translateY(-50%) translateX(60px);
+}
+
+.zone-side.right.active { transform: translateY(-50%) translateX(0); }
+
+.zone-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.zone-side.right .zone-label { justify-content: flex-end; }
+
+.zone-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+}
+
+.zone-label.orange { color: var(--orange); }
+.zone-label.orange::before { background: var(--orange); }
+.zone-label.blue { color: var(--blue-dark); }
+.zone-label.blue::before { background: var(--blue-dark); }
+
+.zone-title {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.zone-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.zone-text .hl { color: var(--text); font-weight: 600; }
+
+.zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.zone-side.right .zone-tags { justify-content: flex-end; }
+
+.tag {
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all 0.3s;
+}
+
+.tag:hover { border-color: var(--orange); color: var(--orange); }
+.tag.orange { border-color: rgba(255,97,0,0.25); color: var(--orange); }
+.tag.blue { border-color: rgba(0,31,97,0.2); color: var(--blue-dark); }
+
+.zone-period {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.zone-cta {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(40px);
+    text-align: center;
+    max-width: 560px;
+}
+
+.zone-cta.active { transform: translate(-50%, -50%) translateY(0); }
+
+.cta-title {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.cta-title .grad {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-text {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+.cta-buttons { display: flex; gap: 14px; justify-content: center; }
+
+.btn {
+    padding: 15px 32px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+    cursor: none;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(255,97,0,0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--orange);
+    z-index: 101;
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.zone-marker {
+    position: fixed;
+    right: 48px;
+    bottom: 48px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+.zone-marker .num {
+    color: var(--orange);
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.scroll-hint {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-hint.hidden { opacity: 0; }
+
+.scroll-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--orange), transparent);
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+}
+
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .zone-hero { left: 5vw; right: 5vw; bottom: 10vh; }
+    .zone-side { max-width: 85vw; }
+    .zone-side.left { left: 5vw; }
+    .zone-side.right { right: 5vw; }
+    .zone-marker { right: 24px; bottom: 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .corner { width: 32px; height: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-text">ria</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="tech-frame">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="scan-line"></div>
+</div>
+
+<div id="sparkle-container"></div>
+
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <div class="nav-logo">
+        <svg clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
+            <path d="m59.925 24.225c0-7.15 4.835-11.867 13.991-12.027v6.947c-4.984.171-7.033 2.551-7.033 6.243v8.303h-6.958zm40.211-12.337c6.617-.032 11.013 4.365 11.013 11.056v10.747h-7v-3.053l-.15-.074-4.567 3.436c-6.531-.619-10.394-4.749-10.394-11.056-.004-.109-.005-.217-.005-.326 0-5.89 4.846-10.736 10.735-10.736.123 0 .246.002.368.006zm0 15.314h.051c2.201 0 4.013-1.811 4.013-4.012 0-.086-.003-.171-.009-.257.007-.092.01-.185.01-.278 0-2.189-1.802-3.991-3.991-3.991-.025 0-.049 0-.074.001-.03-.001-.06-.001-.091-.001-2.224 0-4.055 1.83-4.055 4.055 0 .072.002.143.006.214-.004.072-.006.143-.006.215 0 2.225 1.831 4.055 4.055 4.055.031 0 .061 0 .091-.001zm-14.663-15.004v21.503h-6.958v-21.503zm-3.489-12.198h.01c1.862.009 3.546 1.139 4.258 2.86.234.561.354 1.163.353 1.772-.093 2.479-2.158 4.469-4.639 4.469-2.145 0-4.024-1.486-4.518-3.573-.058-.295-.087-.596-.087-.896 0-2.538 2.086-4.627 4.623-4.632z" fill="#ff6100" transform="matrix(5.88235 0 0 5.88235 -223.161 100)"/>
+        </svg>
+    </div>
+    <div class="nav-links">
+        <a href="#" onclick="window.scrollToZone(0)">Start</a>
+        <a href="#" onclick="window.scrollToZone(3)">Experience</a>
+        <a href="#" onclick="window.scrollToZone(10)">Contact</a>
+    </div>
+</nav>
+
+<div id="scroll-spacer">
+
+<!-- Zone 0: Hero -->
+<div class="zone zone-hero">
+    <div class="hero-label">Graphic Designer - Madrid</div>
+    <h1 class="hero-name">JAN<br><span class="outline">LONNQVIST</span></h1>
+    <p class="hero-role">Creating <strong>engaging digital marketing assets</strong> across ads, social media, email, web, and app. 10+ years designing campaigns for global brands at scale.</p>
+</div>
+
+<!-- Zone 1: The Role (Left) -->
+<div class="zone zone-side left">
+    <div class="zone-label orange">The Role</div>
+    <h2 class="zone-title">Digital Marketing Design</h2>
+    <p class="zone-text">Developing, iterating, and executing <span class="hl">creative assets for digital platforms</span>. Ads, social media, email, website, app. Designing intuitive layouts for landing pages and email templates with a focus on user experience.</p>
+    <div class="zone-tags">
+        <span class="tag orange">Ads</span>
+        <span class="tag orange">Social</span>
+        <span class="tag orange">Email</span>
+        <span class="tag orange">Web</span>
+    </div>
+</div>
+
+<!-- Zone 2: Motion & Video (Right) -->
+<div class="zone zone-side right">
+    <div class="zone-label blue">Motion</div>
+    <h2 class="zone-title">Animation & Motion Design</h2>
+    <p class="zone-text">Producing <span class="hl">high-quality animated assets</span> to support campaigns across countries and languages. Video animation, motion graphics, social cuts. Static content scaled efficiently for platform and localisation requirements.</p>
+    <div class="zone-tags">
+        <span class="tag blue">After Effects</span>
+        <span class="tag blue">Motion</span>
+        <span class="tag blue">Video</span>
+    </div>
+</div>
+
+<!-- Zone 3: GLS (Left) -->
+<div class="zone zone-side left">
+    <div class="zone-period">2022 - 2024</div>
+    <div class="zone-label orange">GLS</div>
+    <h2 class="zone-title">40+ Countries, One System</h2>
+    <p class="zone-text">Senior Graphic Designer scaling <span class="hl">brand consistency across 40+ markets</span>. Built reusable templates and asset libraries. Designed static and digital content scaled efficiently to meet localisation requirements across every touchpoint.</p>
+    <div class="zone-tags">
+        <span class="tag orange">Brand Systems</span>
+        <span class="tag orange">Templates</span>
+        <span class="tag orange">Multi-Market</span>
+    </div>
+</div>
+
+<!-- Zone 4: HelloFresh (Right) -->
+<div class="zone zone-side right">
+    <div class="zone-period">2020 - 2022</div>
+    <div class="zone-label blue">HelloFresh</div>
+    <h2 class="zone-title">Design Team Lead</h2>
+    <p class="zone-text">Led a team delivering <span class="hl">social media campaigns, email design, and digital content</span> at pace. Managed production timelines. Designed intuitive, user-friendly layouts for email templates and landing pages.</p>
+    <div class="zone-tags">
+        <span class="tag blue">Team Lead</span>
+        <span class="tag blue">Social</span>
+        <span class="tag blue">Email UX</span>
+    </div>
+</div>
+
+<!-- Zone 5: IKEA (Left) -->
+<div class="zone zone-side left">
+    <div class="zone-period">2018 - 2020</div>
+    <div class="zone-label orange">IKEA - In-house</div>
+    <h2 class="zone-title">Brand Design at Scale</h2>
+    <p class="zone-text">In-house designer ensuring <span class="hl">design consistency and efficiency</span> through well-organised file structures. Print, digital, retail. Typography, colour, layout, and design aesthetics applied consistently across all mediums.</p>
+    <div class="zone-tags">
+        <span class="tag orange">Print</span>
+        <span class="tag orange">Digital</span>
+        <span class="tag orange">Retail</span>
+    </div>
+</div>
+
+<!-- Zone 6: DHL (Right) -->
+<div class="zone zone-side right">
+    <div class="zone-period">2017 - 2018</div>
+    <div class="zone-label blue">DHL</div>
+    <h2 class="zone-title">Global Campaigns</h2>
+    <p class="zone-text">Campaign design for a global logistics brand. <span class="hl">Cross-team collaboration</span> across markets, maintaining brand standards while delivering on tight production timelines across countries and languages.</p>
+    <div class="zone-tags">
+        <span class="tag blue">Campaigns</span>
+        <span class="tag blue">Global</span>
+    </div>
+</div>
+
+<!-- Zone 7: Rituals (Left) -->
+<div class="zone zone-side left">
+    <div class="zone-period">2016 - 2017</div>
+    <div class="zone-label orange">Rituals</div>
+    <h2 class="zone-title">Lead Designer</h2>
+    <p class="zone-text">Led design for several campaigns at Rituals. <span class="hl">Sharp eye for typography, colour, layout</span>, ensuring polished and functional outputs across print and digital.</p>
+    <div class="zone-tags">
+        <span class="tag orange">Campaigns</span>
+        <span class="tag orange">Premium</span>
+    </div>
+</div>
+
+<!-- Zone 8: Toolkit (Right) -->
+<div class="zone zone-side right">
+    <div class="zone-label blue">Toolkit</div>
+    <h2 class="zone-title">Adobe, Figma & Motion</h2>
+    <p class="zone-text"><span class="hl">Adobe Creative Suite</span>: Photoshop, Illustrator, InDesign, After Effects, Premiere Pro, Lightroom. <span class="hl">Figma</span> for UI and collaborative design. Strong understanding of responsive design and accessibility. Familiar with AI design tools.</p>
+    <div class="zone-tags">
+        <span class="tag blue">Adobe CC</span>
+        <span class="tag blue">Figma</span>
+        <span class="tag blue">After Effects</span>
+        <span class="tag blue">AI Tools</span>
+    </div>
+</div>
+
+<!-- Zone 9: Madrid (Left) -->
+<div class="zone zone-side left">
+    <div class="zone-label orange">Madrid</div>
+    <h2 class="zone-title">Already at Home</h2>
+    <p class="zone-text">I've designed <span class="hl">multiple Madrid-specific campaigns</span> over the years and already have a network of friends in the city. The move is not a leap, it's coming home to a place I already know well.</p>
+    <div class="zone-tags">
+        <span class="tag orange">Local Campaigns</span>
+        <span class="tag orange">Network</span>
+        <span class="tag orange">Relocation Ready</span>
+    </div>
+</div>
+
+<!-- Zone 10: CTA -->
+<div class="zone zone-cta">
+    <h2 class="cta-title">Let's <span class="grad">Connect</span></h2>
+    <p class="cta-text">Ready to create engaging digital marketing assets for Ria Money Transfer in Madrid. From ads and social to motion and email, from brief to delivery.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" class="btn btn-primary">Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</div>
+
+</div>
+
+<div class="zone-marker">
+    <span class="num">01</span><span class="label">START</span>
+</div>
+
+<div class="scroll-hint" id="scrollHint">
+    Scroll
+    <div class="scroll-line"></div>
+</div>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let cursorX = mouseX, cursorY = mouseY;
+
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+// LOADER
+const loader = document.getElementById('loader');
+setTimeout(() => loader.classList.add('done'), 2000);
+
+// SPARKLES
+const sparkleContainer = document.getElementById('sparkle-container');
+const sparkles = [];
+for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'data-sparkle';
+    sparkleContainer.appendChild(s);
+    sparkles.push({ el: s, x: Math.random() * 100, y: Math.random() * 100, speed: 0.02 + Math.random() * 0.04, phase: Math.random() * Math.PI * 2 });
+}
+
+// THREE.JS
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xffffff);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xffffff, 0.008);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 22;
+
+// POST-PROCESSING
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight),
+    0.3, 0.4, 0.9
+);
+composer.addPass(bloomPass);
+
+// ENVIRONMENT MAP
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envGeo = new THREE.IcosahedronGeometry(100, 4);
+const envMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    uniforms: {},
+    vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vWorldPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    `,
+    fragmentShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vec3 dir = normalize(vWorldPos);
+            float t = dir.y * 0.5 + 0.5;
+            vec3 col = mix(vec3(0.96, 0.94, 0.92), vec3(0.99, 0.98, 0.97), t);
+            float s1 = smoothstep(0.85, 1.0, dot(dir, normalize(vec3(1.0, 0.8, -0.5))));
+            float s2 = smoothstep(0.88, 1.0, dot(dir, normalize(vec3(-0.8, 0.3, 0.7))));
+            float s3 = smoothstep(0.9, 1.0, dot(dir, normalize(vec3(0.2, -0.9, 0.3))));
+            col += vec3(1.0, 0.38, 0.0) * s1 * 0.12;
+            col += vec3(0.0, 0.12, 0.38) * s2 * 0.06;
+            col += vec3(1.0, 1.0, 1.0) * s3 * 0.15;
+            gl_FragColor = vec4(col, 1.0);
+        }
+    `
+});
+envScene.add(new THREE.Mesh(envGeo, envMat));
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// RIA LOGO (3D EXTRUDED)
+const svgMarkup = `<svg clip-rule="evenodd" fill-rule="evenodd" viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
+    <path d="m59.925 24.225c0-7.15 4.835-11.867 13.991-12.027v6.947c-4.984.171-7.033 2.551-7.033 6.243v8.303h-6.958zm40.211-12.337c6.617-.032 11.013 4.365 11.013 11.056v10.747h-7v-3.053l-.15-.074-4.567 3.436c-6.531-.619-10.394-4.749-10.394-11.056-.004-.109-.005-.217-.005-.326 0-5.89 4.846-10.736 10.735-10.736.123 0 .246.002.368.006zm0 15.314h.051c2.201 0 4.013-1.811 4.013-4.012 0-.086-.003-.171-.009-.257.007-.092.01-.185.01-.278 0-2.189-1.802-3.991-3.991-3.991-.025 0-.049 0-.074.001-.03-.001-.06-.001-.091-.001-2.224 0-4.055 1.83-4.055 4.055 0 .072.002.143.006.214-.004.072-.006.143-.006.215 0 2.225 1.831 4.055 4.055 4.055.031 0 .061 0 .091-.001zm-14.663-15.004v21.503h-6.958v-21.503zm-3.489-12.198h.01c1.862.009 3.546 1.139 4.258 2.86.234.561.354 1.163.353 1.772-.093 2.479-2.158 4.469-4.639 4.469-2.145 0-4.024-1.486-4.518-3.573-.058-.295-.087-.596-.087-.896 0-2.538 2.086-4.627 4.623-4.632z"/>
+</svg>`;
+
+const svgLoader = new SVGLoader();
+const svgData = svgLoader.parse(svgMarkup);
+
+const extrudeSettings = {
+    depth: 8,
+    bevelEnabled: true,
+    bevelThickness: 0.8,
+    bevelSize: 0.5,
+    bevelSegments: 3,
+    curveSegments: 12,
+};
+
+const logoMat = new THREE.MeshPhysicalMaterial({
+    color: 0xff6100,
+    emissive: 0x993a00,
+    emissiveIntensity: 0.2,
+    metalness: 0.15,
+    roughness: 0.3,
+    envMap: envMap,
+    envMapIntensity: 0.8,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    side: THREE.DoubleSide,
+});
+
+const logoInner = new THREE.Group();
+svgData.paths.forEach(path => {
+    SVGLoader.createShapes(path).forEach(shape => {
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        geo.computeVertexNormals();
+        logoInner.add(new THREE.Mesh(geo, logoMat));
+    });
+});
+
+const box = new THREE.Box3().setFromObject(logoInner);
+const center = box.getCenter(new THREE.Vector3());
+const size = box.getSize(new THREE.Vector3());
+logoInner.position.sub(center);
+
+const logoMesh = new THREE.Group();
+logoMesh.add(logoInner);
+const s = 14 / Math.max(size.x, size.y);
+logoMesh.scale.set(s, -s, s);
+scene.add(logoMesh);
+
+// LIGHTING
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(8, 15, 10);
+scene.add(keyLight);
+
+const orangeLight = new THREE.PointLight(0xff6100, 0.8, 40);
+orangeLight.position.set(-8, 5, 8);
+scene.add(orangeLight);
+
+const blueLight = new THREE.PointLight(0x001f61, 0.3, 40);
+blueLight.position.set(8, -5, -6);
+scene.add(blueLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+rimLight.position.set(-5, -3, -10);
+scene.add(rimLight);
+
+const flashLight = new THREE.PointLight(0xffffff, 0, 50);
+flashLight.position.set(0, 8, 12);
+scene.add(flashLight);
+
+// GRID
+const gridHelper = new THREE.GridHelper(60, 40, 0xf0ece8, 0xf5f2ef);
+gridHelper.position.y = -8;
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.5;
+scene.add(gridHelper);
+
+// SCROLL
+let scroll = 0, targetScroll = 0;
+const scrollHeight = document.getElementById('scroll-spacer').offsetHeight - window.innerHeight;
+const zones = document.querySelectorAll('.zone');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+
+const zoneNames = ['START', 'ROLE', 'MOTION', 'GLS', 'HELLOFRESH', 'IKEA', 'DHL', 'RITUALS', 'TOOLKIT', 'MADRID', 'CONNECT'];
+const zoneThresholds = [0, 0.08, 0.17, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.81, 0.91];
+let currentZone = 0;
+
+window.addEventListener('scroll', () => {
+    targetScroll = window.scrollY / scrollHeight;
+}, { passive: true });
+
+window.scrollToZone = function(index) {
+    const targetY = zoneThresholds[index] * scrollHeight;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+};
+
+// ANIMATION
+let flashTimer = 0;
+
+function animate() {
+    requestAnimationFrame(animate);
+    scroll += (targetScroll - scroll) * 0.06;
+    const time = Date.now() * 0.001;
+
+    // Cursor
+    if (!isMobile) {
+        cursorX += (mouseX - cursorX) * 0.12;
+        cursorY += (mouseY - cursorY) * 0.12;
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    }
+
+    // Progress
+    progressBar.style.width = (scroll * 100) + '%';
+
+    // Sparkles
+    sparkles.forEach(sp => {
+        const t = (time * sp.speed + sp.phase) % 1;
+        const on = Math.sin(t * Math.PI * 2) > 0.85;
+        sp.el.classList.toggle('on', on);
+        sp.el.style.left = sp.x + '%';
+        sp.el.style.top = sp.y + '%';
+    });
+
+    // Zones
+    let newZone = 0;
+    for (let i = zoneThresholds.length - 1; i >= 0; i--) {
+        if (scroll >= zoneThresholds[i] - 0.03) {
+            newZone = i;
+            break;
+        }
+    }
+
+    if (newZone !== currentZone) currentZone = newZone;
+
+    zones.forEach((zone, i) => {
+        zone.classList.toggle('active', i === currentZone);
+    });
+
+    scrollHint.classList.toggle('hidden', scroll > 0.03);
+    document.querySelector('.zone-marker .num').textContent = String(currentZone + 1).padStart(2, '0');
+    document.querySelector('.zone-marker .label').textContent = zoneNames[currentZone] || '';
+
+    // Logo animation
+    logoMesh.rotation.y = time * 0.2 + scroll * Math.PI * 2;
+    logoMesh.rotation.x = Math.sin(time * 0.15) * 0.12;
+    logoMesh.rotation.z = Math.cos(time * 0.1) * 0.05;
+    logoMesh.position.y = Math.sin(time * 0.3) * 0.3;
+    logoMesh.position.x = Math.sin(time * 0.15) * 0.2;
+
+    logoMat.emissiveIntensity = 0.2 + Math.sin(time * 0.8) * 0.05;
+
+    gridHelper.position.z = scroll * -10;
+
+    // Camera cinematic movement
+    const mx = (mouseX / innerWidth - 0.5) * 2;
+    const my = (mouseY / innerHeight - 0.5) * -2;
+    const camAngle = scroll * Math.PI * 2;
+    const camRadius = 18 + Math.sin(scroll * Math.PI * 2) * 3;
+    const camHeight = Math.sin(scroll * Math.PI * 1.5) * 4 + Math.cos(scroll * Math.PI * 2) * 2;
+
+    camera.position.x = Math.sin(camAngle) * camRadius + mx * 1.5;
+    camera.position.y = camHeight + my * 1.0;
+    camera.position.z = Math.cos(camAngle) * camRadius;
+
+    const lookOffX = Math.sin(scroll * Math.PI * 2) * 2;
+    const lookOffY = Math.cos(scroll * Math.PI * 1.5) * 1.5;
+    camera.lookAt(
+        logoMesh.position.x + lookOffX,
+        logoMesh.position.y + lookOffY,
+        logoMesh.position.z
+    );
+
+    camera.rotateZ(Math.sin(scroll * Math.PI * 2) * 0.02);
+
+    // Flash
+    flashTimer -= 0.016;
+    if (flashTimer <= 0 && Math.random() < 0.03) {
+        flashLight.intensity = 4 + Math.random() * 3;
+        const angle = Math.random() * Math.PI * 2;
+        flashLight.position.set(Math.cos(angle)*12, 6+Math.random()*6, Math.sin(angle)*12);
+        flashTimer = 0.2 + Math.random() * 0.6;
+    }
+    flashLight.intensity *= 0.88;
+
+    orangeLight.intensity = 0.8 + Math.sin(time * 0.5) * 0.2;
+    blueLight.intensity = 0.3 + Math.cos(time * 0.4) * 0.1;
+
+    composer.render();
+}
+
+animate();
+
+// RESIZE
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    composer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
